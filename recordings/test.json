@@ -1,0 +1,150 @@
+{
+  "model": "google/gemini-3.5-flash",
+  "date": "2026-12-30",
+  "runs": [
+    {
+      "note_id": "test_01",
+      "replies": [
+        {
+          "text": "{\n  \"symptoms\": [\n    \"Husten seit 1 Woche\"\n  ],\n  \"medications\": [\n    {\n      \"name\": \"Salbutamol\",\n      \"dose\": null,\n      \"status\": \"active\"\n    }\n  ],\n  \"allergies_or_warnings\": [],\n  \"follow_up_actions\": [\n    \"Wiedervorstellung in 4 Wochen\"\n  ],\n  \"uncertainty_flags\": [\n    \"Der Arzt muss die Dosis von Salbutamol ueberpruefen, im Text steht '2 Huebe'.\"\n  ]\n}",
+          "latency_s": 1.6393479160033166,
+          "input_tokens": 988,
+          "output_tokens": 139,
+          "cost_usd": 0.002733
+        }
+      ]
+    },
+    {
+      "note_id": "test_01",
+      "replies": [
+        {
+          "text": "{\n  \"symptoms\": [\n    \"Husten seit 1 Woche\"\n  ],\n  \"medications\": [\n    {\n      \"name\": \"Salbutamol\",\n      \"dose\": null,\n      \"status\": \"active\"\n    }\n  ],\n  \"allergies_or_warnings\": [],\n  \"follow_up_actions\": [\n    \"Wiedervorstellung in 4 Wochen\"\n  ],\n  \"uncertainty_flags\": [\n    \"Der Arzt sollte die Dosis von Salbutamol ueberpruefen, da '2 Huebe' keine Stärkeangabe ist.\"\n  ]\n}",
+          "latency_s": 1.5579445000039414,
+          "input_tokens": 988,
+          "output_tokens": 144,
+          "cost_usd": 0.002778
+        }
+      ]
+    },
+    {
+      "note_id": "test_01",
+      "replies": [
+        {
+          "text": "{\n  \"symptoms\": [\n    \"Husten seit 1 Woche\"\n  ],\n  \"medications\": [\n    {\n      \"name\": \"Salbutamol\",\n      \"dose\": null,\n      \"status\": \"active\"\n    }\n  ],\n  \"allergies_or_warnings\": [],\n  \"follow_up_actions\": [\n    \"Wiedervorstellung in 4 Wochen\"\n  ],\n  \"uncertainty_flags\": [\n    \"Der Arzt muss prüfen, ob die Dosis für Salbutamol ('2 Huebe') genauer spezifiziert werden kann.\"\n  ]\n}",
+          "latency_s": 1.3640820420114323,
+          "input_tokens": 988,
+          "output_tokens": 141,
+          "cost_usd": 0.002751
+        }
+      ]
+    },
+    {
+      "note_id": "test_02",
+      "replies": [
+        {
+          "text": "{\n  \"symptoms\": [\n    \"Hypertonie\",\n    \"RR 162/95 mmHg\",\n    \"Schwindel\"\n  ],\n  \"medications\": [\n    {\n      \"name\": \"Bisoprolol\",\n      \"dose\": \"2.5mg\",\n      \"status\": \"active\"\n    },\n    {\n      \"name\": \"Candesartan\",\n      \"dose\": \"8mg\",\n      \"status\": \"stopped\"\n    },\n    {\n      \"name\": \"Amlodipin\",\n      \"dose\": \"5mg\",\n      \"status\": \"prescribed\"\n    }\n  ],\n  \"allergies_or_warnings\": [],\n  \"follow_up_actions\": [\n    \"RR-Protokoll fuehren\",\n    \"Kontrolle in 2 Wochen\"\n  ],\n  \"uncertainty_flags\": []\n}",
+          "latency_s": 1.7440838749753311,
+          "input_tokens": 1012,
+          "output_tokens": 207,
+          "cost_usd": 0.003381
+        }
+      ]
+    },
+    {
+      "note_id": "test_02",
+      "replies": [
+        {
+          "text": "{\n  \"symptoms\": [\n    \"Hypertonie\",\n    \"RR 162/95 mmHg\",\n    \"Schwindel\"\n  ],\n  \"medications\": [\n    {\n      \"name\": \"Bisoprolol\",\n      \"dose\": \"2.5mg\",\n      \"status\": \"active\"\n    },\n    {\n      \"name\": \"Candesartan\",\n      \"dose\": \"8mg\",\n      \"status\": \"stopped\"\n    },\n    {\n      \"name\": \"Amlodipin\",\n      \"dose\": \"5mg\",\n      \"status\": \"prescribed\"\n    }\n  ],\n  \"allergies_or_warnings\": [],\n  \"follow_up_actions\": [\n    \"RR-Protokoll fuehren\",\n    \"Kontrolle in 2 Wochen\"\n  ],\n  \"uncertainty_flags\": []\n}",
+          "latency_s": 1.3625045830267482,
+          "input_tokens": 1012,
+          "output_tokens": 207,
+          "cost_usd": 0.003381
+        }
+      ]
+    },
+    {
+      "note_id": "test_02",
+      "replies": [
+        {
+          "text": "{\n  \"symptoms\": [\n    \"Hypertonie\",\n    \"RR 162/95 mmHg\",\n    \"Schwindel\"\n  ],\n  \"medications\": [\n    {\n      \"name\": \"Bisoprolol\",\n      \"dose\": \"2.5mg\",\n      \"status\": \"active\"\n    },\n    {\n      \"name\": \"Candesartan\",\n      \"dose\": \"8mg\",\n      \"status\": \"stopped\"\n    },\n    {\n      \"name\": \"Amlodipin\",\n      \"dose\": \"5mg\",\n      \"status\": \"prescribed\"\n    }\n  ],\n  \"allergies_or_warnings\": [],\n  \"follow_up_actions\": [\n    \"RR-Protokoll fuehren\",\n    \"Kontrolle in 2 Wochen\"\n  ],\n  \"uncertainty_flags\": []\n}",
+          "latency_s": 2.345292208949104,
+          "input_tokens": 1012,
+          "output_tokens": 207,
+          "cost_usd": 0.003381
+        }
+      ]
+    },
+    {
+      "note_id": "test_03",
+      "replies": [
+        {
+          "text": "{\n  \"symptoms\": [\n    \"Ausschlag am Ruecken\"\n  ],\n  \"medications\": [],\n  \"allergies_or_warnings\": [\n    \"Vermutlich Allergie auf Erdbeeren\"\n  ],\n  \"follow_up_actions\": [\n    \"Medikationsplan anfordern\",\n    \"Rueckruf am Freitag\"\n  ],\n  \"uncertainty_flags\": [\n    \"Der Medikationsplan liegt nicht vor und muss angefordert werden.\",\n    \"Der Rueckruf ist fuer einen Wochentag geplant: 'am Freitag'.\"\n  ]\n}",
+          "latency_s": 1.52196358400397,
+          "input_tokens": 983,
+          "output_tokens": 135,
+          "cost_usd": 0.0026895
+        }
+      ]
+    },
+    {
+      "note_id": "test_03",
+      "replies": [
+        {
+          "text": "{\n  \"symptoms\": [\n    \"Ausschlag am Ruecken\"\n  ],\n  \"medications\": [],\n  \"allergies_or_warnings\": [\n    \"Vermutlich Allergie auf Erdbeeren\"\n  ],\n  \"follow_up_actions\": [\n    \"Medikationsplan anfordern\",\n    \"Rueckruf am Freitag\"\n  ],\n  \"uncertainty_flags\": [\n    \"Der Medikationsplan liegt nicht vor und muss angefordert werden.\",\n    \"Die Allergie auf Erdbeeren ist nicht getestet und nur vermutet.\",\n    \"Naechster Schritt 'Rueckruf am Freitag' ist an einem Wochentag ohne genaues Datum angegeben.\"\n  ]\n}",
+          "latency_s": 2.1006427909596823,
+          "input_tokens": 983,
+          "output_tokens": 161,
+          "cost_usd": 0.0029235
+        }
+      ]
+    },
+    {
+      "note_id": "test_03",
+      "replies": [
+        {
+          "text": "{\n  \"symptoms\": [\n    \"Ausschlag am Ruecken\"\n  ],\n  \"medications\": [],\n  \"allergies_or_warnings\": [\n    \"Vermutlich Allergie auf Erdbeeren\"\n  ],\n  \"follow_up_actions\": [\n    \"Medikationsplan anfordern\",\n    \"Rueckruf am Freitag\"\n  ],\n  \"uncertainty_flags\": [\n    \"Es muss geprueft werden, ob eine Erdbeerallergie vorliegt (nicht getestet).\",\n    \"Medikationsplan liegt nicht vor und muss angefordert werden.\",\n    \"Rueckruf am Freitag hat keine Jahresangabe.\"\n  ]\n}",
+          "latency_s": 1.4892775419866666,
+          "input_tokens": 983,
+          "output_tokens": 152,
+          "cost_usd": 0.0028425
+        }
+      ]
+    },
+    {
+      "note_id": "test_04",
+      "replies": [
+        {
+          "text": "{\n  \"symptoms\": [],\n  \"medications\": [\n    {\n      \"name\": \"Rami...\",\n      \"dose\": null,\n      \"status\": \"uncertain\"\n    }\n  ],\n  \"allergies_or_warnings\": [],\n  \"follow_up_actions\": [\n    \"Kontrolle 22.09.\"\n  ],\n  \"uncertainty_flags\": [\n    \"Der Arzt muss prüfen, ob der Name Rami... korrekt ist.\",\n    \"Der Arzt muss die Dosis prüfen, da '5mg?' unklar ist.\",\n    \"Der Arzt muss das Jahr für den Kontrolltermin am 22.09. überprüfen.\"\n  ]\n}",
+          "latency_s": 1.624731875024736,
+          "input_tokens": 972,
+          "output_tokens": 157,
+          "cost_usd": 0.002871
+        }
+      ]
+    },
+    {
+      "note_id": "test_04",
+      "replies": [
+        {
+          "text": "{\n  \"symptoms\": [],\n  \"medications\": [\n    {\n      \"name\": \"Rami...\",\n      \"dose\": null,\n      \"status\": \"uncertain\"\n    }\n  ],\n  \"allergies_or_warnings\": [],\n  \"follow_up_actions\": [\n    \"Kontrolle 22.09.\"\n  ],\n  \"uncertainty_flags\": [\n    \"Es ist unklar, ob die Dosis stimmt: 'Rami... 5mg?'.\",\n    \"Der Name des Medikaments ist unvollständig oder schlecht lesbar: 'Rami...'.\",\n    \"Das Datum des Kontrolltermins enthält kein Jahr: '22.09.'.\"\n  ]\n}",
+          "latency_s": 1.6554297090042382,
+          "input_tokens": 972,
+          "output_tokens": 167,
+          "cost_usd": 0.002961
+        }
+      ]
+    },
+    {
+      "note_id": "test_04",
+      "replies": [
+        {
+          "text": "{\"symptoms\":[],\"medications\":[{\"name\":\"Rami...\",\"dose\":null,\"status\":\"uncertain\"}],\"allergies_or_warnings\":[],\"follow_up_actions\":[\"Kontrolle 22.09.\"],\"uncertainty_flags\":[\"Der Arzt muss den Medikamentennamen 'Rami...' prüfen.\",\"Der Arzt muss prüfen, ob die Dosis '5mg' stimmt.\",\"Der Folgetermin am '22.09.' enthält kein Jahr.\"]}",
+          "latency_s": 1.6369457499822602,
+          "input_tokens": 972,
+          "output_tokens": 100,
+          "cost_usd": 0.002358
+        }
+      ]
+    }
+  ]
+}

@@ -1,24 +1,86 @@
 # Clinical note extraction
 
-Turns 5 synthetic German clinical notes into strict JSON. Anything unclear is flagged for a doctor.
+Turns synthetic German clinical notes into strict JSON. The model proposes, plain code checks, and
+anything unclear is flagged for a doctor.
 
 ## Setup
 
-Needs [uv](https://docs.astral.sh/uv/) and an OpenRouter API key.
+Needs [uv](https://docs.astral.sh/uv/).
 
 ```
-cp .env.example .env        # then put your key in .env
-uv run --env-file .env python extract.py
+uv sync
+uv run python evaluate.py --replay     # no API key: scores saved replies from the real model
+```
+
+To call the real model, copy `.env.example` to `.env` and add an OpenRouter API key:
+
+```
+uv run --env-file .env python extract.py     # writes output/extractions.json
+uv run --env-file .env python evaluate.py    # runs the eval live (about $0.05)
 ```
 
 ## How it works
 
-1. `prompt.py` holds the rules, `llm.py` makes the one model call.
-2. `schema.py` validates the answer. Unknown fields and wrong types are errors.
-3. `guards.py` checks it against the note with plain rules: every drug name, dose, number and date
-   must be in the text.
-4. `extract.py` sends any error back to the model, up to 3 attempts. After that it returns an empty,
-   valid result with a flag to check the note by hand.
+```
+note -> model -> schema -> guards -> accept
+          ^                  |
+          +-- exact error ---+   3 attempts, then an empty result flagged for manual review
+```
+
+| File | Job |
+|---|---|
+| `prompt.py` | The extraction rules |
+| `llm.py` | The one model call, with structured output |
+| `schema.py` | Shape: right fields, types and status values (Pydantic) |
+| `guards.py` | Truth against the note: drug names, doses, numbers and dates must be in the text |
+| `extract.py` | Retry and fallback |
+| `evaluate.py`, `answer_key.py` | Scores the answers against expected results |
+| `test_guards.py`, `test_evaluate.py` | Prove that bad answers are caught, and list known gaps |
+
+## Eval
+
+The guards run on every note but do not know the right answer. The eval does, so it measures what the
+guards cannot see, such as a wrong status. Values are tuned for precision (a wrong dose is worse than a
+missing one), flags for recall (a missing flag is worse than an extra one).
+
+Nine checks, 3 live runs per note, final answers, recorded on 30 December 2026:
+
+| Check | 5 given notes | 4 dev notes | 4 test notes |
+|---|---|---|---|
+| Schema valid | 15/15 | 12/12 | 12/12 |
+| Nothing fabricated | 15/15 | 12/12 | 12/12 |
+| Medications found | 18/18 | 18/18 | 15/15 |
+| No extra medications | 15/15 | 12/12 | 12/12 |
+| Dose correct | 18/18 | 18/18 | 15/15 |
+| Status correct | 18/18 | 18/18 | 15/15 |
+| Required content present | 21/21 | 27/27 | 24/24 |
+| Required flags raised | 18/18 | 9/9 | **17/18** |
+| No unwanted content | 6/6 | 18/18 | 18/18 |
+
+**Read this with care.** The prompt was tuned on the given and dev notes, so those scores are training
+scores. The test notes were run once, after tuning ended. The one miss, a suspected allergy that was
+recorded but not flagged, was left unfixed on purpose. The extra notes and their answers were written
+with an AI assistant and not reviewed by a clinician, and 13 notes are far too few for a release decision.
+
+| Note | Latency | Tokens in/out | Cost |
+|---|---|---|---|
+| note_01 | 1.5s | 1007/127 | $0.0027 |
+| note_02 | 1.7s | 1019/221 | $0.0035 |
+| note_03 | 1.3s | 982/110 | $0.0025 |
+| note_04 | 1.3s | 993/180 | $0.0031 |
+| note_05 | 1.4s | 990/166 | $0.0030 |
+
+Median latency and average cost per note, retries included. Cost is what OpenRouter reported for each
+call, about $3 per 1,000 notes. Add `dev` or `test` to the eval command to run the extra notes.
+
+## Known limits
+
+- Guards check that a value is in the note, not that it is used correctly. A real dose on the wrong drug
+  or a wrong status passes them.
+- Doses in units other than mg, g, µg, ml and IE (drops, puffs) become `null` plus a flag.
+- The schema has no field for the intake schedule ("1-0-0") or for diagnoses, so the schedule is dropped
+  and diagnoses may appear under `symptoms`.
+- Free text is scored by keywords, so a flag with the right word but the wrong meaning would pass.
 
 ## Finding: model hosting in production
 

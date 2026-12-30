@@ -1,0 +1,150 @@
+{
+  "model": "google/gemini-3.5-flash",
+  "date": "2026-12-30",
+  "runs": [
+    {
+      "note_id": "dev_01",
+      "replies": [
+        {
+          "text": "{\n  \"symptoms\": [\n    \"Knieschmerzen rechts nach Sport\"\n  ],\n  \"medications\": [\n    {\n      \"name\": \"Novalgin\",\n      \"dose\": null,\n      \"status\": \"active\"\n    }\n  ],\n  \"allergies_or_warnings\": [],\n  \"follow_up_actions\": [\n    \"1 Woche Sportpause\",\n    \"Kontrolle bei Verschlechterung\"\n  ],\n  \"uncertainty_flags\": [\n    \"Der Arzt sollte die genaue Dosierung von Novalgin pruefen, da im Text nur '20 Tropfen' ohne Staerkenangabe steht.\"\n  ]\n}",
+          "latency_s": 1.6597938750055619,
+          "input_tokens": 986,
+          "output_tokens": 156,
+          "cost_usd": 0.002883
+        }
+      ]
+    },
+    {
+      "note_id": "dev_01",
+      "replies": [
+        {
+          "text": "{\n  \"symptoms\": [\n    \"Knieschmerzen rechts nach Sport\"\n  ],\n  \"medications\": [\n    {\n      \"name\": \"Novalgin\",\n      \"dose\": null,\n      \"status\": \"active\"\n    }\n  ],\n  \"allergies_or_warnings\": [],\n  \"follow_up_actions\": [\n    \"1 Woche Sportpause\",\n    \"Kontrolle bei Verschlechterung\"\n  ],\n  \"uncertainty_flags\": [\n    \"Der Arzt muss die Dosis von Novalgin pruefen, da nur '20 Tropfen' angegeben sind.\"\n  ]\n}",
+          "latency_s": 1.7431337910238653,
+          "input_tokens": 986,
+          "output_tokens": 147,
+          "cost_usd": 0.002802
+        }
+      ]
+    },
+    {
+      "note_id": "dev_01",
+      "replies": [
+        {
+          "text": "{\n  \"symptoms\": [\n    \"Knieschmerzen rechts nach Sport\"\n  ],\n  \"medications\": [\n    {\n      \"name\": \"Novalgin\",\n      \"dose\": null,\n      \"status\": \"active\"\n    }\n  ],\n  \"allergies_or_warnings\": [],\n  \"follow_up_actions\": [\n    \"1 Woche Sportpause\",\n    \"Kontrolle bei Verschlechterung\"\n  ],\n  \"uncertainty_flags\": [\n    \"Der Arzt muss die Dosis von Novalgin pruefen (angegeben als '20 Tropfen').\"\n  ]\n}",
+          "latency_s": 1.6312922919751145,
+          "input_tokens": 986,
+          "output_tokens": 146,
+          "cost_usd": 0.002793
+        }
+      ]
+    },
+    {
+      "note_id": "dev_02",
+      "replies": [
+        {
+          "text": "{\n  \"symptoms\": [\n    \"HbA1c 8.1 %\"\n  ],\n  \"medications\": [\n    {\n      \"name\": \"Metformin\",\n      \"dose\": \"1000mg\",\n      \"status\": \"active\"\n    },\n    {\n      \"name\": \"Sitagliptin\",\n      \"dose\": \"100mg\",\n      \"status\": \"stopped\"\n    },\n    {\n      \"name\": \"Empagliflozin\",\n      \"dose\": \"10mg\",\n      \"status\": \"prescribed\"\n    }\n  ],\n  \"allergies_or_warnings\": [],\n  \"follow_up_actions\": [\n    \"Laborkontrolle in 3 Monaten\"\n  ],\n  \"uncertainty_flags\": []\n}",
+          "latency_s": 1.5819344999617897,
+          "input_tokens": 1012,
+          "output_tokens": 189,
+          "cost_usd": 0.003219
+        }
+      ]
+    },
+    {
+      "note_id": "dev_02",
+      "replies": [
+        {
+          "text": "{\n  \"symptoms\": [\n    \"HbA1c 8.1 %\"\n  ],\n  \"medications\": [\n    {\n      \"name\": \"Metformin\",\n      \"dose\": \"1000mg\",\n      \"status\": \"active\"\n    },\n    {\n      \"name\": \"Sitagliptin\",\n      \"dose\": \"100mg\",\n      \"status\": \"stopped\"\n    },\n    {\n      \"name\": \"Empagliflozin\",\n      \"dose\": \"10mg\",\n      \"status\": \"prescribed\"\n    }\n  ],\n  \"allergies_or_warnings\": [],\n  \"follow_up_actions\": [\n    \"Laborkontrolle in 3 Monaten\"\n  ],\n  \"uncertainty_flags\": []\n}",
+          "latency_s": 1.408278374990914,
+          "input_tokens": 1012,
+          "output_tokens": 189,
+          "cost_usd": 0.003219
+        }
+      ]
+    },
+    {
+      "note_id": "dev_02",
+      "replies": [
+        {
+          "text": "{\n  \"symptoms\": [\n    \"HbA1c 8.1 %\"\n  ],\n  \"medications\": [\n    {\n      \"name\": \"Metformin\",\n      \"dose\": \"1000mg\",\n      \"status\": \"active\"\n    },\n    {\n      \"name\": \"Sitagliptin\",\n      \"dose\": \"100mg\",\n      \"status\": \"stopped\"\n    },\n    {\n      \"name\": \"Empagliflozin\",\n      \"dose\": \"10mg\",\n      \"status\": \"prescribed\"\n    }\n  ],\n  \"allergies_or_warnings\": [],\n  \"follow_up_actions\": [\n    \"Laborkontrolle in 3 Monaten\"\n  ],\n  \"uncertainty_flags\": []\n}",
+          "latency_s": 1.8472846249933355,
+          "input_tokens": 1012,
+          "output_tokens": 189,
+          "cost_usd": 0.003219
+        }
+      ]
+    },
+    {
+      "note_id": "dev_03",
+      "replies": [
+        {
+          "text": "{\n  \"symptoms\": [\n    \"Luftnot bei Belastung\",\n    \"Beinoedeme bds.\"\n  ],\n  \"medications\": [],\n  \"allergies_or_warnings\": [],\n  \"follow_up_actions\": [\n    \"Plan wird von der Tochter nachgereicht\",\n    \"EKG in der Praxis am 03.02. geplant\"\n  ],\n  \"uncertainty_flags\": [\n    \"Der Arzt muss die aktuelle Medikation pruefen, da diese unklar ist.\",\n    \"Der Medikationsplan fehlt und muss von der Tochter nachgereicht werden.\",\n    \"Das EKG ist am 03.02. geplant (Jahr fehlt).\"\n  ]\n}",
+          "latency_s": 1.3805813749786466,
+          "input_tokens": 990,
+          "output_tokens": 163,
+          "cost_usd": 0.002952
+        }
+      ]
+    },
+    {
+      "note_id": "dev_03",
+      "replies": [
+        {
+          "text": "{\"symptoms\":[\"Luftnot bei Belastung\",\"Beinoedeme bds.\"],\"medications\":[],\"allergies_or_warnings\":[],\"follow_up_actions\":[\"EKG in der Praxis am 03.02. geplant\"],\"uncertainty_flags\":[\"Der Arzt muss die aktuelle Medikation pruefen, da sie unklar ist und der Plan von der Tochter nachgereicht wird.\",\"EKG-Termin am 03.02. ist ohne Jahresangabe.\"]}",
+          "latency_s": 1.7299023749656044,
+          "input_tokens": 990,
+          "output_tokens": 104,
+          "cost_usd": 0.002421
+        }
+      ]
+    },
+    {
+      "note_id": "dev_03",
+      "replies": [
+        {
+          "text": "{\n  \"symptoms\": [\n    \"Luftnot bei Belastung\",\n    \"Beinoedeme bds.\"\n  ],\n  \"medications\": [],\n  \"allergies_or_warnings\": [],\n  \"follow_up_actions\": [\n    \"EKG in der Praxis am 03.02. geplant\"\n  ],\n  \"uncertainty_flags\": [\n    \"Medikation unklar, der Arzt muss den nachgereichten Plan der Tochter pruefen.\",\n    \"Der Arzt muss das genaue Jahr fuer den Termin am 03.02. verifizieren.\"\n  ]\n}",
+          "latency_s": 1.1498156249872409,
+          "input_tokens": 990,
+          "output_tokens": 139,
+          "cost_usd": 0.002736
+        }
+      ]
+    },
+    {
+      "note_id": "dev_04",
+      "replies": [
+        {
+          "text": "{\n  \"symptoms\": [\n    \"Sturz auf linkes Handgelenk\",\n    \"Druckschmerz\"\n  ],\n  \"medications\": [\n    {\n      \"name\": \"Ibuprofen\",\n      \"dose\": \"600mg\",\n      \"status\": \"prescribed\"\n    },\n    {\n      \"name\": \"ASS\",\n      \"dose\": \"100mg\",\n      \"status\": \"active\"\n    }\n  ],\n  \"allergies_or_warnings\": [\n    \"Unvertraeglichkeit: Diclofenac (Magenschmerzen)\"\n  ],\n  \"follow_up_actions\": [\n    \"Roentgen veranlasst\"\n  ],\n  \"uncertainty_flags\": []\n}",
+          "latency_s": 1.248317916993983,
+          "input_tokens": 1005,
+          "output_tokens": 176,
+          "cost_usd": 0.0030915
+        }
+      ]
+    },
+    {
+      "note_id": "dev_04",
+      "replies": [
+        {
+          "text": "{\n  \"symptoms\": [\n    \"Sturz auf linkes Handgelenk\",\n    \"Druckschmerz\"\n  ],\n  \"medications\": [\n    {\n      \"name\": \"Ibuprofen\",\n      \"dose\": \"600mg\",\n      \"status\": \"prescribed\"\n    },\n    {\n      \"name\": \"ASS\",\n      \"dose\": \"100mg\",\n      \"status\": \"active\"\n    }\n  ],\n  \"allergies_or_warnings\": [\n    \"Unvertraeglichkeit: Diclofenac (Magenschmerzen)\"\n  ],\n  \"follow_up_actions\": [\n    \"Roentgen veranlasst\"\n  ],\n  \"uncertainty_flags\": []\n}",
+          "latency_s": 0.9225854169926606,
+          "input_tokens": 1005,
+          "output_tokens": 176,
+          "cost_usd": 0.0030915
+        }
+      ]
+    },
+    {
+      "note_id": "dev_04",
+      "replies": [
+        {
+          "text": "{\n  \"symptoms\": [\n    \"Sturz auf linkes Handgelenk\",\n    \"Druckschmerz\"\n  ],\n  \"medications\": [\n    {\n      \"name\": \"Ibuprofen\",\n      \"dose\": \"600mg\",\n      \"status\": \"prescribed\"\n    },\n    {\n      \"name\": \"ASS\",\n      \"dose\": \"100mg\",\n      \"status\": \"active\"\n    }\n  ],\n  \"allergies_or_warnings\": [\n    \"Unvertraeglichkeit: Diclofenac (Magenschmerzen)\"\n  ],\n  \"follow_up_actions\": [\n    \"Roentgen\"\n  ],\n  \"uncertainty_flags\": []\n}",
+          "latency_s": 1.5230724579887465,
+          "input_tokens": 1005,
+          "output_tokens": 172,
+          "cost_usd": 0.0030555
+        }
+      ]
+    }
+  ]
+}
