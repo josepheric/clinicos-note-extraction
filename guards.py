@@ -18,16 +18,29 @@ def doses_in(text: str) -> set[str]:
     return {f"{number.replace(',', '.')}{unit.lower()}" for number, unit in DOSE.findall(text)}
 
 
+def clean(text: str) -> str:
+    """Lowercase, trim, and turn any run of spaces or line breaks into one space."""
+    return " ".join(text.lower().split())
+
+
 def find_problems(note: str, result: NoteExtraction) -> list[str]:
     """Return one message per violation. The messages are also the feedback for the retry."""
     problems = []
 
-    names = [med.name.lower() for med in result.medications]
+    names = [clean(med.name) for med in result.medications]
     for name in sorted({name for name in names if names.count(name) > 1}):
         problems.append(f"'{name}' is listed more than once. Keep one entry with its current status.")
 
     for med in result.medications:
-        if med.name.lower() not in note.lower():
+        name = clean(med.name)
+        if not name:  # must be checked first: Python finds "" in every text
+            problems.append("A medication has an empty name. Copy the name from the note.")
+        elif doses_in(name):
+            problems.append(
+                f"Medication name '{med.name}' contains a dose. "
+                "Name only the one drug, and put its dose in the dose field."
+            )
+        elif name not in clean(note):
             problems.append(f"Medication name '{med.name}' is not in the note. Copy it as written.")
         if med.dose is not None:
             found = doses_in(med.dose)
