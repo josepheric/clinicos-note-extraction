@@ -27,7 +27,7 @@ In the order it happened:
 2. **Built first: the whole flow, end to end.** I had Claude Code build a working version (note, prompt, model, validation, guards, retry), so I could see the bigger picture and how the data moves. Then I grilled it on every part, using real requests and responses, bad examples and edge cases, until I understood the details.
 3. **Where AI helped and fell short:** it wrote and explained code fast, but its first checks had gaps. My questions exposed them: an empty drug name passed, and so did "400mg three times a day" when the note only said 400mg. We fixed both.
 4. **Biggest tradeoff:** I'd rather leave something out than get it wrong. Example: note_05 says "Metf... 1000?". The tempting answer is "Metformin 1000 mg", but that is a guess. We return the name "Metf...", dose `null`, status `uncertain`, and a flag for the doctor. At worst that is annoying, but a wrong dose could hurt someone.
-5. **Then the eval, which guided the tuning.** It showed that one AI-suggested prompt rule did nothing and that another fix added pointless flags. I tuned on 9 notes and ran 4 others once at the end.
+5. **Then the eval, as a release loop: measure, change, measure again, and know what you're trading.** Example: the model called "Metf..." `stopped` instead of `uncertain`. The first prompt fix did nothing. The second worked, but added a pointless flag to note_01, so we fixed that too. At the end I ran 4 new notes once: every check was perfect except one missed flag.
 6. **With another day:** link every value to the exact words in the note, have a clinician review a larger test set, block releases on any fabricated value, and run on an EU endpoint.
 
 ## How it works
