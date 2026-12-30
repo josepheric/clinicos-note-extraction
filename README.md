@@ -28,7 +28,7 @@ In the order it happened:
 3. **Where AI helped and fell short:** it wrote and explained code fast, but its first checks had gaps. My questions exposed them: an empty drug name passed, and so did "400mg three times a day" when the note only said 400mg. We fixed both.
 4. **Biggest tradeoff:** I'd rather leave something out than get it wrong. Example: note_05 says "Metf... 1000?". The tempting answer is "Metformin 1000 mg", but that is a guess. We return the name "Metf...", dose `null`, status `uncertain`, and a flag for the doctor. At worst that is annoying, but a wrong dose could hurt someone.
 5. **Then the eval, as a release loop: measure, change, measure again, and know what you're trading.** Example: the model called "Metf..." `stopped` instead of `uncertain`. The first prompt fix did nothing. The second worked, but added a pointless flag to note_01, so we fixed that too. At the end I ran 4 new notes once: every check was perfect except one missed flag.
-6. **With another day:** link every value to the exact words in the note, have a clinician review a larger test set, block releases on any fabricated value, and run on an EU endpoint.
+6. **With another day:** I'd show the doctor where each value came from. Example: clicking "Amlodipin, stopped" highlights "vor 2 Wochen selbst abgesetzt" in the note, so checking takes seconds. I'd also ask doctors which dose units they really write. Our list only knows mg, g, µg, ml and IE, so "20 Tropfen" (drops) is flagged today even though it is a normal dose. For real patient data, I'd move to an EU endpoint.
 
 ## How it works
 
