@@ -47,11 +47,20 @@ def call_model(messages: list[dict]) -> Reply:
             },
         },
     }
-    headers = {"Authorization": f"Bearer {os.environ['OPENROUTER_API_KEY']}"}
+    key = os.environ.get("OPENROUTER_API_KEY")
+    if not key:
+        raise SystemExit("OPENROUTER_API_KEY is not set. See Setup in the README.")
+    headers = {"Authorization": f"Bearer {key}"}
 
     start = time.perf_counter()
     try:
         response = httpx.post(URL, json=body, headers=headers, timeout=60)
+        if response.status_code in (401, 402, 403, 404):
+            # Wrong key, no credit or blocked by settings: a retry cannot help, so stop everything.
+            raise SystemExit(
+                f"OpenRouter refused the request ({response.status_code}): {response.text[:200]}\n"
+                "Check the key in .env, its credit and your OpenRouter privacy settings."
+            )
         response.raise_for_status()
         data = response.json()
         usage = data["usage"]

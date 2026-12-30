@@ -5,21 +5,31 @@ anything unclear is flagged for a doctor.
 
 ## Setup
 
-Needs [uv](https://docs.astral.sh/uv/).
+Install [uv](https://docs.astral.sh/uv/), then:
+
+```
+git clone https://github.com/josepheric/clinicos-note-extraction.git
+cd clinicos-note-extraction
+```
+
+**Without an API key**, score saved replies from the real model:
 
 ```
 uv sync
-uv run python evaluate.py --replay     # no API key: scores saved replies from the real model
+uv run python evaluate.py --replay
 ```
 
-The extracted JSON for the 5 notes, from a real run, is in [`output/extractions.json`](output/extractions.json).
-
-To call the real model, copy `.env.example` to `.env` and add an OpenRouter API key:
+**With an OpenRouter key**, call the real model:
 
 ```
+cp .env.example .env                         # then paste your key into .env
 uv run --env-file .env python extract.py     # writes output/extractions.json
-uv run --env-file .env python evaluate.py    # runs the eval live (about $0.05)
+uv run --env-file .env python evaluate.py    # live eval, about $0.05
 ```
+
+A 404 about "data policy" means your OpenRouter privacy settings block Google's endpoint. The replay
+still works. The JSON from a real run is already in
+[`output/extractions.json`](output/extractions.json).
 
 ## Decision Log
 

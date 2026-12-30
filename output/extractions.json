@@ -42,7 +42,7 @@
     "allergies_or_warnings": [],
     "follow_up_actions": [],
     "uncertainty_flags": [
-      "Der Arzt sollte klären, ob die besprochene Umstellung auf Ramipril 5mg + HCT 12.5mg durchgeführt werden soll."
+      "Der Arzt sollte klären, ob die geplante Umstellung auf Ramipril 5mg + HCT 12.5mg durchgeführt werden soll."
     ]
   },
   "note_03": {
@@ -55,8 +55,8 @@
       "Termin zur Nachsorge am kommenden Dienstag"
     ],
     "uncertainty_flags": [
-      "Entlassungsbrief aus dem KH liegt noch nicht vor.",
-      "Termin zur Nachsorge am kommenden Dienstag ohne genaues Datum (Jahr) verifizieren."
+      "Der Entlassungsbrief aus dem KH liegt noch nicht vor und muss ueberprueft werden.",
+      "Termin zur Nachsorge an einem Wochentag (am kommenden Dienstag), das genaue Datum muss ueberprueft werden."
     ]
   },
   "note_04": {
@@ -78,7 +78,7 @@
       "Kontrolle nur bei Persistenz"
     ],
     "uncertainty_flags": [
-      "Der Arzt muss die nicht gesicherte Penicillinallergie pruefen."
+      "Der Arzt sollte abklären, ob die Penicillinallergie tatsächlich vorliegt (im Text als 'V.a.' und 'nicht gesichert' beschrieben)."
     ]
   },
   "note_05": {
@@ -95,8 +95,7 @@
       "Pause vor KM-CT am 14.05."
     ],
     "uncertainty_flags": [
-      "Der Name des Medikaments 'Metf...' ist unvollstaendig und der Status ist unsicher.",
-      "Die Dosierung '1000?' ist unklar.",
+      "Die genaue Dosierung von Metf... muss verifiziert werden, in der Note steht '1000?'",
       "Der genaue Termin 'am 14.05.' hat keine Jahresangabe und muss verifiziert werden."
     ]
   }
