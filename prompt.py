@@ -23,11 +23,14 @@ Fields
     in uncertainty_flags. There is no field for the intake schedule, so leave it out.
   - status:
     "active" = the patient takes it now, regularly or as needed
-    "stopped" = no longer taken
+    "stopped" = no longer taken.
     "prescribed" = newly prescribed in this note
-    "uncertain" = anything else, including a drug that was only discussed or planned
+    "uncertain" = anything else, including a drug that was only discussed or planned.
+    If the drug name is cut off or illegible, the status is always "uncertain".
 - allergies_or_warnings: allergies and safety warnings. Keep words such as "V.a." (suspected).
-- follow_up_actions: next steps, including their conditions. Copy relative dates as written.
+- follow_up_actions: next steps, including their conditions and advice to the patient, such as
+  rest or diet. Copy relative dates as written.
 - uncertainty_flags: everything a doctor must verify. Also flag missing documents, and dates of next
   steps that have no year or are only relative. Do not flag past time spans ("seit 2 Wochen").
+  A next step that depends on a condition ("bei Verschlechterung") needs no date, so do not flag it.
 """

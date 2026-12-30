@@ -6,107 +6,107 @@
       "note_id": "note_01",
       "replies": [
         {
-          "text": "{\n  \"symptoms\": [\n    \"trockenen Reizhusten\"\n  ],\n  \"medications\": [\n    {\n      \"name\": \"Ibuprofen\",\n      \"dose\": \"400mg\",\n      \"status\": \"active\"\n    }\n  ],\n  \"allergies_or_warnings\": [],\n  \"follow_up_actions\": [\n    \"Wiedervorstellung bei Fieber > 38.5 C\"\n  ],\n  \"uncertainty_flags\": []\n}",
-          "latency_s": 1.7476531660067849,
-          "input_tokens": 905,
-          "output_tokens": 120,
-          "cost_usd": 0.0024375
-        }
-      ]
-    },
-    {
-      "note_id": "note_01",
-      "replies": [
-        {
-          "text": "{\n  \"symptoms\": [\n    \"trockenen Reizhusten\"\n  ],\n  \"medications\": [\n    {\n      \"name\": \"Ibuprofen\",\n      \"dose\": \"400mg\",\n      \"status\": \"active\"\n    }\n  ],\n  \"allergies_or_warnings\": [],\n  \"follow_up_actions\": [\n    \"Wiedervorstellung bei Fieber > 38.5 C\"\n  ],\n  \"uncertainty_flags\": [\n    \"Der Arzt muss prüfen, ob für die Wiedervorstellung ein bestimmter Zeitrahmen gilt.\"\n  ]\n}",
-          "latency_s": 1.5941240839892998,
-          "input_tokens": 905,
-          "output_tokens": 145,
-          "cost_usd": 0.0026625
-        }
-      ]
-    },
-    {
-      "note_id": "note_01",
-      "replies": [
-        {
-          "text": "{\n  \"symptoms\": [\n    \"trockenen Reizhusten\"\n  ],\n  \"medications\": [\n    {\n      \"name\": \"Ibuprofen\",\n      \"dose\": \"400mg\",\n      \"status\": \"active\"\n    }\n  ],\n  \"allergies_or_warnings\": [],\n  \"follow_up_actions\": [\n    \"Wiedervorstellung bei Fieber > 38.5 C\"\n  ],\n  \"uncertainty_flags\": []\n}",
-          "latency_s": 1.5158817080082372,
-          "input_tokens": 905,
-          "output_tokens": 120,
-          "cost_usd": 0.0024375
-        }
-      ]
-    },
-    {
-      "note_id": "note_02",
-      "replies": [
-        {
-          "text": "{\n  \"symptoms\": [\n    \"RR heute 148/92 mmHg (links)\",\n    \"Knochelodem\"\n  ],\n  \"medications\": [\n    {\n      \"name\": \"Ramipril\",\n      \"dose\": \"5mg\",\n      \"status\": \"active\"\n    },\n    {\n      \"name\": \"Amlodipin\",\n      \"dose\": \"5mg\",\n      \"status\": \"stopped\"\n    },\n    {\n      \"name\": \"HCT\",\n      \"dose\": \"12.5mg\",\n      \"status\": \"uncertain\"\n    }\n  ],\n  \"allergies_or_warnings\": [],\n  \"follow_up_actions\": [],\n  \"uncertainty_flags\": [\n    \"Der Arzt muss pruefen, ob die besprochene Umstellung auf Ramipril 5mg + HCT 12.5mg tatsaechlich umgesetzt wird.\"\n  ]\n}",
-          "latency_s": 1.443460459006019,
-          "input_tokens": 917,
-          "output_tokens": 222,
-          "cost_usd": 0.0033735
-        }
-      ]
-    },
-    {
-      "note_id": "note_02",
-      "replies": [
-        {
-          "text": "{\n  \"symptoms\": [\n    \"RR heute 148/92 mmHg (links)\",\n    \"Knochelodem\"\n  ],\n  \"medications\": [\n    {\n      \"name\": \"Ramipril\",\n      \"dose\": \"5mg\",\n      \"status\": \"active\"\n    },\n    {\n      \"name\": \"Amlodipin\",\n      \"dose\": \"5mg\",\n      \"status\": \"stopped\"\n    },\n    {\n      \"name\": \"HCT\",\n      \"dose\": \"12.5mg\",\n      \"status\": \"uncertain\"\n    }\n  ],\n  \"allergies_or_warnings\": [],\n  \"follow_up_actions\": [],\n  \"uncertainty_flags\": [\n    \"Der Arzt sollte pruefen, ob die besprochene Umstellung auf Ramipril 5mg + HCT 12.5mg umgesetzt werden soll.\"\n  ]\n}",
-          "latency_s": 1.822481915995013,
-          "input_tokens": 917,
-          "output_tokens": 219,
-          "cost_usd": 0.0033465
-        }
-      ]
-    },
-    {
-      "note_id": "note_02",
-      "replies": [
-        {
-          "text": "{\n  \"symptoms\": [\n    \"RR heute 148/92 mmHg (links)\",\n    \"Knochelodem\"\n  ],\n  \"medications\": [\n    {\n      \"name\": \"Ramipril\",\n      \"dose\": \"5mg\",\n      \"status\": \"active\"\n    },\n    {\n      \"name\": \"Amlodipin\",\n      \"dose\": \"5mg\",\n      \"status\": \"stopped\"\n    },\n    {\n      \"name\": \"HCT\",\n      \"dose\": \"12.5mg\",\n      \"status\": \"uncertain\"\n    }\n  ],\n  \"allergies_or_warnings\": [],\n  \"follow_up_actions\": [\n    \"Umstellung auf Ramipril 5mg + HCT 12.5mg besprochen\"\n  ],\n  \"uncertainty_flags\": [\n    \"Der Arzt muss prüfen, ob die Umstellung auf Ramipril + HCT tatsächlich durchgeführt werden soll.\"\n  ]\n}",
-          "latency_s": 1.7219176249927841,
-          "input_tokens": 917,
-          "output_tokens": 233,
-          "cost_usd": 0.0034725
-        }
-      ]
-    },
-    {
-      "note_id": "note_03",
-      "replies": [
-        {
-          "text": "{\n  \"symptoms\": [\n    \"Sturz\"\n  ],\n  \"medications\": [],\n  \"allergies_or_warnings\": [],\n  \"follow_up_actions\": [\n    \"Termin zur Nachsorge am kommenden Dienstag\"\n  ],\n  \"uncertainty_flags\": [\n    \"Der Entlassungsbrief aus dem Krankenhaus liegt noch nicht vor.\",\n    \"Der genaue Termin zur Nachsorge am kommenden Dienstag hat keine Jahresangabe.\"\n  ]\n}",
-          "latency_s": 1.0853382080094889,
-          "input_tokens": 880,
-          "output_tokens": 111,
-          "cost_usd": 0.002319
-        }
-      ]
-    },
-    {
-      "note_id": "note_03",
-      "replies": [
-        {
-          "text": "{\n  \"symptoms\": [\n    \"Sturz\"\n  ],\n  \"medications\": [],\n  \"allergies_or_warnings\": [],\n  \"follow_up_actions\": [\n    \"Termin zur Nachsorge am kommenden Dienstag\"\n  ],\n  \"uncertainty_flags\": [\n    \"Der Entlassungsbrief aus dem Krankenhaus liegt noch nicht vor.\",\n    \"Der genaue Termin für die Nachsorge am kommenden Dienstag hat keine Jahresangabe.\"\n  ]\n}",
-          "latency_s": 1.0817042089765891,
-          "input_tokens": 880,
-          "output_tokens": 112,
-          "cost_usd": 0.002328
-        }
-      ]
-    },
-    {
-      "note_id": "note_03",
-      "replies": [
-        {
-          "text": "{\n  \"symptoms\": [\n    \"Sturz\"\n  ],\n  \"medications\": [],\n  \"allergies_or_warnings\": [],\n  \"follow_up_actions\": [\n    \"Termin zur Nachsorge am kommenden Dienstag\"\n  ],\n  \"uncertainty_flags\": [\n    \"Krankenhausbrief liegt noch nicht vor und muss geprüft werden.\",\n    \"Medikation nach Krankenhausaufenthalt ist unklar.\",\n    \"Das genaue Datum für den Termin am kommenden Dienstag hat keine Jahresangabe und ist relativ.\"\n  ]\n}",
-          "latency_s": 1.4923424170119688,
-          "input_tokens": 880,
+          "text": "{\n  \"symptoms\": [\n    \"trockenen Reizhusten\"\n  ],\n  \"medications\": [\n    {\n      \"name\": \"Ibuprofen\",\n      \"dose\": \"400mg\",\n      \"status\": \"active\"\n    }\n  ],\n  \"allergies_or_warnings\": [],\n  \"follow_up_actions\": [\n    \"viel trinken\",\n    \"Wiedervorstellung bei Fieber > 38.5 C\"\n  ],\n  \"uncertainty_flags\": []\n}",
+          "latency_s": 1.5001438749604858,
+          "input_tokens": 967,
           "output_tokens": 127,
-          "cost_usd": 0.002463
+          "cost_usd": 0.0025935
+        }
+      ]
+    },
+    {
+      "note_id": "note_01",
+      "replies": [
+        {
+          "text": "{\n  \"symptoms\": [\n    \"trockenen Reizhusten\"\n  ],\n  \"medications\": [\n    {\n      \"name\": \"Ibuprofen\",\n      \"dose\": \"400mg\",\n      \"status\": \"active\"\n    }\n  ],\n  \"allergies_or_warnings\": [],\n  \"follow_up_actions\": [\n    \"viel trinken\",\n    \"Wiedervorstellung bei Fieber > 38.5 C\"\n  ],\n  \"uncertainty_flags\": []\n}",
+          "latency_s": 1.2623352500377223,
+          "input_tokens": 967,
+          "output_tokens": 127,
+          "cost_usd": 0.0025935
+        }
+      ]
+    },
+    {
+      "note_id": "note_01",
+      "replies": [
+        {
+          "text": "{\n  \"symptoms\": [\n    \"trockenen Reizhusten\"\n  ],\n  \"medications\": [\n    {\n      \"name\": \"Ibuprofen\",\n      \"dose\": \"400mg\",\n      \"status\": \"active\"\n    }\n  ],\n  \"allergies_or_warnings\": [],\n  \"follow_up_actions\": [\n    \"viel trinken\",\n    \"Wiedervorstellung bei Fieber > 38.5 C\"\n  ],\n  \"uncertainty_flags\": []\n}",
+          "latency_s": 1.090187750000041,
+          "input_tokens": 967,
+          "output_tokens": 127,
+          "cost_usd": 0.0025935
+        }
+      ]
+    },
+    {
+      "note_id": "note_02",
+      "replies": [
+        {
+          "text": "{\n  \"symptoms\": [\n    \"RR heute 148/92 mmHg (links)\",\n    \"Knochelodem\"\n  ],\n  \"medications\": [\n    {\n      \"name\": \"Ramipril\",\n      \"dose\": \"5mg\",\n      \"status\": \"active\"\n    },\n    {\n      \"name\": \"Amlodipin\",\n      \"dose\": \"5mg\",\n      \"status\": \"stopped\"\n    },\n    {\n      \"name\": \"HCT\",\n      \"dose\": \"12.5mg\",\n      \"status\": \"uncertain\"\n    }\n  ],\n  \"allergies_or_warnings\": [],\n  \"follow_up_actions\": [\n    \"Umstellung auf Ramipril 5mg + HCT 12.5mg besprochen\"\n  ],\n  \"uncertainty_flags\": [\n    \"Es muss geprueft werden, ob die besprochene Umstellung auf HCT umgesetzt wird.\"\n  ]\n}",
+          "latency_s": 1.7546417499543168,
+          "input_tokens": 979,
+          "output_tokens": 233,
+          "cost_usd": 0.0035655
+        }
+      ]
+    },
+    {
+      "note_id": "note_02",
+      "replies": [
+        {
+          "text": "{\n  \"symptoms\": [\n    \"RR heute 148/92 mmHg (links)\",\n    \"Knochelodem\"\n  ],\n  \"medications\": [\n    {\n      \"name\": \"Ramipril\",\n      \"dose\": \"5mg\",\n      \"status\": \"active\"\n    },\n    {\n      \"name\": \"Amlodipin\",\n      \"dose\": \"5mg\",\n      \"status\": \"stopped\"\n    },\n    {\n      \"name\": \"HCT\",\n      \"dose\": \"12.5mg\",\n      \"status\": \"uncertain\"\n    }\n  ],\n  \"allergies_or_warnings\": [],\n  \"follow_up_actions\": [\n    \"Umstellung auf Ramipril 5mg + HCT 12.5mg besprochen\"\n  ],\n  \"uncertainty_flags\": [\n    \"Der Arzt muss pruefen, ob die Umstellung auf Ramipril und HCT tatsaechlich durchgefuehrt werden soll.\"\n  ]\n}",
+          "latency_s": 1.9739649160183035,
+          "input_tokens": 979,
+          "output_tokens": 240,
+          "cost_usd": 0.0036285
+        }
+      ]
+    },
+    {
+      "note_id": "note_02",
+      "replies": [
+        {
+          "text": "{\n  \"symptoms\": [\n    \"RR heute 148/92 mmHg (links)\",\n    \"Knochelodem\"\n  ],\n  \"medications\": [\n    {\n      \"name\": \"Ramipril\",\n      \"dose\": \"5mg\",\n      \"status\": \"active\"\n    },\n    {\n      \"name\": \"Amlodipin\",\n      \"dose\": \"5mg\",\n      \"status\": \"stopped\"\n    },\n    {\n      \"name\": \"HCT\",\n      \"dose\": \"12.5mg\",\n      \"status\": \"uncertain\"\n    }\n  ],\n  \"allergies_or_warnings\": [],\n  \"follow_up_actions\": [\n    \"Umstellung auf Ramipril 5mg + HCT 12.5mg\"\n  ],\n  \"uncertainty_flags\": [\n    \"Der Arzt muss pruefen, ob die Umstellung auf HCT tatsaechlich erfolgen soll.\"\n  ]\n}",
+          "latency_s": 1.6972118750563823,
+          "input_tokens": 979,
+          "output_tokens": 230,
+          "cost_usd": 0.0035385
+        }
+      ]
+    },
+    {
+      "note_id": "note_03",
+      "replies": [
+        {
+          "text": "{\n  \"symptoms\": [\n    \"Sturz\"\n  ],\n  \"medications\": [],\n  \"allergies_or_warnings\": [],\n  \"follow_up_actions\": [\n    \"Termin zur Nachsorge am kommenden Dienstag\"\n  ],\n  \"uncertainty_flags\": [\n    \"Krankenhausbrief liegt noch nicht vor.\",\n    \"Der Termin zur Nachsorge am kommenden Dienstag hat kein genaues Datum.\"\n  ]\n}",
+          "latency_s": 0.9263432919979095,
+          "input_tokens": 942,
+          "output_tokens": 106,
+          "cost_usd": 0.002367
+        }
+      ]
+    },
+    {
+      "note_id": "note_03",
+      "replies": [
+        {
+          "text": "{\n  \"symptoms\": [\n    \"Sturz\"\n  ],\n  \"medications\": [],\n  \"allergies_or_warnings\": [],\n  \"follow_up_actions\": [\n    \"Termin zur Nachsorge am kommenden Dienstag\"\n  ],\n  \"uncertainty_flags\": [\n    \"Der Entlassungsbrief aus dem Krankenhaus liegt noch nicht vor.\",\n    \"Das genaue Datum des Nachsorgetermins am kommenden Dienstag hat keine Jahresangabe.\"\n  ]\n}",
+          "latency_s": 0.9393449579947628,
+          "input_tokens": 942,
+          "output_tokens": 113,
+          "cost_usd": 0.00243
+        }
+      ]
+    },
+    {
+      "note_id": "note_03",
+      "replies": [
+        {
+          "text": "{\n  \"symptoms\": [\n    \"Sturz\"\n  ],\n  \"medications\": [],\n  \"allergies_or_warnings\": [],\n  \"follow_up_actions\": [\n    \"Termin zur Nachsorge am kommenden Dienstag\"\n  ],\n  \"uncertainty_flags\": [\n    \"Der Krankenhausbrief liegt noch nicht vor und muss überprüft werden.\",\n    \"Das Datum für den kommenden Dienstag hat keine Jahresangabe und muss verifiziert werden.\"\n  ]\n}",
+          "latency_s": 1.2060369579703547,
+          "input_tokens": 942,
+          "output_tokens": 110,
+          "cost_usd": 0.002403
         }
       ]
     },
@@ -114,23 +114,11 @@
       "note_id": "note_04",
       "replies": [
         {
-          "text": "{\n  \"symptoms\": [\n    \"unkomplizierte Zystitis\",\n    \"Nitrit positiv\"\n  ],\n  \"medications\": [\n    {\n      \"name\": \"Fosfomycin\",\n      \"dose\": \"3g\",\n      \"status\": \"prescribed\"\n    }\n  ],\n  \"allergies_or_warnings\": [\n    \"V.a. Penicillinallergie (Exanthem 2018, nicht gesichert)\"\n  ],\n  \"follow_up_actions\": [\n    \"Kontrolle nur bei Persistenz\"\n  ],\n  \"uncertainty_flags\": [\n    \"Der Arzt muss den Verdacht auf Penicillinallergie (Exanthem 2018, nicht gesichert) überprüfen.\",\n    \"Der Zeitpunkt der Kontrolle (nur bei Persistenz) ist ungenau und muss geklärt werden.\"\n  ]\n}",
-          "latency_s": 1.6758175420109183,
-          "input_tokens": 891,
-          "output_tokens": 205,
-          "cost_usd": 0.0031815
-        }
-      ]
-    },
-    {
-      "note_id": "note_04",
-      "replies": [
-        {
-          "text": "{\n  \"symptoms\": [\n    \"unkomplizierte Zystitis\",\n    \"Nitrit positiv\"\n  ],\n  \"medications\": [\n    {\n      \"name\": \"Fosfomycin\",\n      \"dose\": \"3g\",\n      \"status\": \"prescribed\"\n    }\n  ],\n  \"allergies_or_warnings\": [\n    \"V.a. Penicillinallergie (Exanthem 2018, nicht gesichert)\"\n  ],\n  \"follow_up_actions\": [\n    \"Kontrolle nur bei Persistenz\"\n  ],\n  \"uncertainty_flags\": [\n    \"Die Penicillinallergie ist nicht gesichert und muss vom Arzt überprüft werden.\"\n  ]\n}",
-          "latency_s": 1.1958878749865107,
-          "input_tokens": 891,
-          "output_tokens": 170,
-          "cost_usd": 0.0028665
+          "text": "{\n  \"symptoms\": [\n    \"unkomplizierte Zystitis\",\n    \"Nitrit positiv\"\n  ],\n  \"medications\": [\n    {\n      \"name\": \"Fosfomycin\",\n      \"dose\": \"3g\",\n      \"status\": \"prescribed\"\n    }\n  ],\n  \"allergies_or_warnings\": [\n    \"V.a. Penicillinallergie (Exanthem 2018, nicht gesichert)\"\n  ],\n  \"follow_up_actions\": [\n    \"Kontrolle nur bei Persistenz\"\n  ],\n  \"uncertainty_flags\": [\n    \"Der Arzt muss abklären, ob die Penicillinallergie tatsächlich vorliegt.\"\n  ]\n}",
+          "latency_s": 1.353375334001612,
+          "input_tokens": 953,
+          "output_tokens": 171,
+          "cost_usd": 0.0029685
         }
       ]
     },
@@ -139,10 +127,22 @@
       "replies": [
         {
           "text": "{\n  \"symptoms\": [\n    \"unkomplizierte Zystitis\",\n    \"Nitrit positiv\"\n  ],\n  \"medications\": [\n    {\n      \"name\": \"Fosfomycin\",\n      \"dose\": \"3g\",\n      \"status\": \"prescribed\"\n    }\n  ],\n  \"allergies_or_warnings\": [\n    \"V.a. Penicillinallergie (Exanthem 2018, nicht gesichert)\"\n  ],\n  \"follow_up_actions\": [\n    \"Kontrolle nur bei Persistenz\"\n  ],\n  \"uncertainty_flags\": [\n    \"Der Arzt muss die nicht gesicherte Penicillinallergie überprüfen.\"\n  ]\n}",
-          "latency_s": 1.3490728749893606,
-          "input_tokens": 891,
+          "latency_s": 1.3491223329911008,
+          "input_tokens": 953,
           "output_tokens": 168,
-          "cost_usd": 0.0028485
+          "cost_usd": 0.0029415
+        }
+      ]
+    },
+    {
+      "note_id": "note_04",
+      "replies": [
+        {
+          "text": "{\n  \"symptoms\": [\n    \"unkomplizierte Zystitis\",\n    \"Nitrit positiv\"\n  ],\n  \"medications\": [\n    {\n      \"name\": \"Fosfomycin\",\n      \"dose\": \"3g\",\n      \"status\": \"prescribed\"\n    }\n  ],\n  \"allergies_or_warnings\": [\n    \"V.a. Penicillinallergie (Exanthem 2018, nicht gesichert)\"\n  ],\n  \"follow_up_actions\": [\n    \"Kontrolle nur bei Persistenz\"\n  ],\n  \"uncertainty_flags\": [\n    \"Der Arzt muss abklären, ob der Verdacht auf Penicillinallergie zutrifft.\"\n  ]\n}",
+          "latency_s": 1.3220777499955148,
+          "input_tokens": 953,
+          "output_tokens": 174,
+          "cost_usd": 0.0029955
         }
       ]
     },
@@ -150,11 +150,11 @@
       "note_id": "note_05",
       "replies": [
         {
-          "text": "{\n  \"symptoms\": [],\n  \"medications\": [\n    {\n      \"name\": \"Metf...\",\n      \"dose\": null,\n      \"status\": \"stopped\"\n    }\n  ],\n  \"allergies_or_warnings\": [],\n  \"follow_up_actions\": [\n    \"KM-CT am 14.05.\"\n  ],\n  \"uncertainty_flags\": [\n    \"Der Arzt muss den genauen Namen des Medikaments verifizieren (Metf...).\",\n    \"Der Arzt muss die Dosis von 'Metf...' verifizieren (1000?).\",\n    \"Es wurde ein 'null'-Wert für die Dosis verwendet, da '1000?' unsicher ist.\",\n    \"Der Arzt muss das genaue Jahr für den Termin am 14.05. verifizieren.\"\n  ]\n}",
-          "latency_s": 1.546263166994322,
-          "input_tokens": 888,
-          "output_tokens": 194,
-          "cost_usd": 0.003078
+          "text": "{\n  \"symptoms\": [],\n  \"medications\": [\n    {\n      \"name\": \"Metf...\",\n      \"dose\": null,\n      \"status\": \"uncertain\"\n    }\n  ],\n  \"allergies_or_warnings\": [],\n  \"follow_up_actions\": [\n    \"Pause vor KM-CT am 14.05.\"\n  ],\n  \"uncertainty_flags\": [\n    \"Unvollständiger Medikamentenname Metf... muss verifiziert werden.\",\n    \"Der Arzt muss die Dosis von Metformin verifizieren (1000? ohne Einheit).\",\n    \"Das Datum des KM-CT (14.05.) hat keine Jahresangabe und muss verifiziert werden.\"\n  ]\n}",
+          "latency_s": 1.6407476660097018,
+          "input_tokens": 950,
+          "output_tokens": 172,
+          "cost_usd": 0.002973
         }
       ]
     },
@@ -162,11 +162,11 @@
       "note_id": "note_05",
       "replies": [
         {
-          "text": "{\n  \"symptoms\": [],\n  \"medications\": [\n    {\n      \"name\": \"Metf...\",\n      \"dose\": null,\n      \"status\": \"uncertain\"\n    }\n  ],\n  \"allergies_or_warnings\": [],\n  \"follow_up_actions\": [\n    \"Pause vor KM-CT am 14.05.\"\n  ],\n  \"uncertainty_flags\": [\n    \"Dosierung von Metf... muss verifiziert werden.\",\n    \"Genauer Termin muss mit der Praxis verifiziert werden.\",\n    \"Der CT-Termin am 14.05. hat keine Jahresangabe.\",\n    \"Die Notiz ist unleserlich und unvollständig.\",\n    \"Genaue Dosis von '1000?' ist unklar.\"\n  ]\n}",
-          "latency_s": 1.5442668750183657,
-          "input_tokens": 888,
-          "output_tokens": 187,
-          "cost_usd": 0.003015
+          "text": "{\n  \"symptoms\": [],\n  \"medications\": [\n    {\n      \"name\": \"Metf...\",\n      \"dose\": null,\n      \"status\": \"uncertain\"\n    }\n  ],\n  \"allergies_or_warnings\": [],\n  \"follow_up_actions\": [\n    \"Pause vor KM-CT am 14.05.\"\n  ],\n  \"uncertainty_flags\": [\n    \"Der genaue Medikamentenname 'Metf...' ist unleserlich und muss verifiziert werden.\",\n    \"Die Dosierung '1000?' ist unklar und muss verifiziert werden.\",\n    \"Das Datum der Nachsorgeaktion am 14.05. hat keine Jahresangabe.\"\n  ]\n}",
+          "latency_s": 1.4537181250052527,
+          "input_tokens": 950,
+          "output_tokens": 172,
+          "cost_usd": 0.002973
         }
       ]
     },
@@ -174,11 +174,11 @@
       "note_id": "note_05",
       "replies": [
         {
-          "text": "{\n  \"symptoms\": [],\n  \"medications\": [\n    {\n      \"name\": \"Metf...\",\n      \"dose\": null,\n      \"status\": \"stopped\"\n    }\n  ],\n  \"allergies_or_warnings\": [],\n  \"follow_up_actions\": [\n    \"KM-CT am 14.05.\"\n  ],\n  \"uncertainty_flags\": [\n    \"Unleserliche Notiz / unvollstaendig\",\n    \"Dosierung und genauer Termin muessen mit der Praxis verifiziert werden.\",\n    \"Der Arzt muss prüfen, ob die Dosis von Metf... 1000 beträgt (1000? zitiert in uncertainty_flags).\",\n    \"Termin am 14.05. hat keine Jahresangabe.\"\n  ]\n}",
-          "latency_s": 1.4213453329866752,
-          "input_tokens": 888,
-          "output_tokens": 188,
-          "cost_usd": 0.003024
+          "text": "{\n  \"symptoms\": [],\n  \"medications\": [\n    {\n      \"name\": \"Metf...\",\n      \"dose\": null,\n      \"status\": \"uncertain\"\n    }\n  ],\n  \"allergies_or_warnings\": [],\n  \"follow_up_actions\": [\n    \"Pause vor KM-CT am 14.05.\"\n  ],\n  \"uncertainty_flags\": [\n    \"Der genaue Medikamentenname Metf... ist unleserlich/unvollständig.\",\n    \"Die Dosierung von Metf... ist unklar und muss verifiziert werden (Notiz sagt '1000?').\",\n    \"Das Datum der Nachuntersuchung am 14.05. hat keine Jahresangabe.\"\n  ]\n}",
+          "latency_s": 1.8227624170249328,
+          "input_tokens": 950,
+          "output_tokens": 179,
+          "cost_usd": 0.003036
         }
       ]
     }

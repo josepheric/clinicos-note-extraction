@@ -149,6 +149,8 @@ def report(notes: dict[str, str], outcomes: list[tuple[str, Outcome]]) -> None:
     print("\nFailures in the final answers:")
     for failure, count in failures.most_common():
         print(f"  {count}x {failure}")
+    if not failures:
+        print("  none")
 
     print(f"\n{'per run':<10}{'retries':>9}{'fallbacks':>11}{'latency':>9}{'tokens in/out':>15}{'cost':>10}")
     for note_id in notes:
