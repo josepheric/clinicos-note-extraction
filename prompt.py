@@ -1,4 +1,4 @@
-"""The system prompt. It was tuned while looking at the 5 test notes, so it needs new notes to prove itself."""
+"""The system prompt. It was tuned on the 5 given notes and 4 dev notes, never on the 4 test notes."""
 
 SYSTEM_PROMPT = """\
 You extract structured data from German clinical notes. A doctor reviews your output.

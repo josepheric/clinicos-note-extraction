@@ -29,14 +29,12 @@ uv run --env-file .env python evaluate.py    # live eval, about $0.05
 
 ## Decision Log
 
-In the order it happened:
-
-1. **Before any code, I looked at what ClinicOS runs in production.** Your subprocessor list names Google Cloud in Frankfurt for language models, but not the model. Google's docs list Gemini 3.5 Flash for Frankfurt, so that is my best guess and what I ended up using ([details](HOSTING.md)).
-2. **Built first: the whole flow, end to end.** I had Claude Code build a working version (note, prompt, model, validation, guards, retry), so I could see the bigger picture and how the data moves. Then I grilled it on every part, using real requests and responses, bad examples and edge cases, until I understood the details.
-3. **Where AI helped and fell short:** it wrote and explained code fast, but its first checks had gaps. My questions exposed them: an empty drug name passed, and so did "400mg three times a day" when the note only said 400mg. We fixed both.
-4. **Biggest tradeoff:** I'd rather leave something out than get it wrong. Example: note_05 says "Metf... 1000?". The tempting answer is "Metformin 1000 mg", but that is a guess. We return the name "Metf...", dose `null`, status `uncertain`, and a flag for the doctor. At worst that is annoying, but a wrong dose could hurt someone.
-5. **Then the eval, as a release loop: measure, change, measure again, and know what you're trading.** Example: the model called "Metf..." `stopped` instead of `uncertain`. The first prompt fix did nothing. The second worked, but added a pointless flag to note_01, so we fixed that too. At the end I ran 4 new notes once: every check was perfect except one missed flag.
-6. **With another day:** I'd show the doctor where each value came from. Example: clicking "Amlodipin, stopped" highlights "vor 2 Wochen selbst abgesetzt" in the note, so checking takes seconds. I'd also ask doctors which dose units they really write. Our list only knows mg, g, µg, ml and IE, so "20 Tropfen" (drops) is flagged today even though it is a normal dose. For real patient data, I'd move to an EU endpoint.
+1. **Before any code:** I checked what ClinicOS runs in production (Google Cloud, Frankfurt) and picked Gemini 3.5 Flash, which Google lists there ([details](HOSTING.md)).
+2. **Built first:** the whole flow end to end with Claude Code, then I grilled it with real requests, bad examples and edge cases until I understood every part.
+3. **AI helped and fell short:** it wrote and explained code fast, but its first checks accepted an empty drug name and "400mg three times a day" when the note only said 400mg.
+4. **Biggest tradeoff:** I'd rather leave something out than get it wrong, so "Metf... 1000?" stays "Metf..." with dose `null` and a flag, never "Metformin 1000 mg".
+5. **Eval as a release loop:** measure, change, measure again. One prompt fix added a pointless flag elsewhere, and 4 untouched test notes showed one missed flag, which I report instead of hiding.
+6. **With another day:** I'd link every value to its exact words in the note, ask doctors which dose units they use (drops are flagged today), and move to an EU endpoint for real patient data.
 
 ## How it works
 
@@ -55,6 +53,7 @@ note -> model -> schema -> guards -> accept
 | `extract.py` | Retry and fallback |
 | `evaluate.py`, `answer_key.py` | Scores the answers against expected results |
 | `test_guards.py`, `test_evaluate.py` | Prove that bad answers are caught, and list known gaps |
+| `test_extract.py` | Proves that retry and fallback work, with scripted replies (no API key) |
 
 ## Eval
 
