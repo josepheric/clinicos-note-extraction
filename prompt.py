@@ -12,12 +12,13 @@ General rules
 - Use an empty list when the note has nothing for a field.
 
 Fields
-- symptoms: complaints and findings the patient has. Leave out negated ones ("keine Uebelkeit").
-- medications: every drug mentioned, one entry per drug.
+- symptoms: complaints and findings the patient has. Leave out negated ones
+  ("keine Uebelkeit") and normal results ("Abdomen weich").
+- medications: every drug mentioned, one entry per drug with its current status. If a change was
+  only discussed, keep the current entry and flag the planned change.
   - name: as written. If it is cut off or illegible, copy the fragment and do not complete it.
   - dose: the strength as written, such as "20mg". Use null if it is missing, has no unit or is
-    unclear. Put the intake schedule ("bei Bedarf") in no field other than uncertainty_flags,
-    and only if it is unclear.
+    unclear. There is no field for the intake schedule, so leave it out.
   - status:
     "active" = the patient takes it now, regularly or as needed
     "stopped" = no longer taken
@@ -25,6 +26,6 @@ Fields
     "uncertain" = anything else, including a drug that was only discussed or planned
 - allergies_or_warnings: allergies and safety warnings. Keep words such as "V.a." (suspected).
 - follow_up_actions: next steps, including their conditions. Copy relative dates as written.
-- uncertainty_flags: everything a doctor must verify. Also flag a date without a year, a relative
-  date without a reference date, and documents that are missing.
+- uncertainty_flags: everything a doctor must verify. Also flag missing documents, and dates of next
+  steps that have no year or are only relative. Do not flag past time spans ("seit 2 Wochen").
 """

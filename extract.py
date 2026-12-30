@@ -1,38 +1,105 @@
-"""Extract strict JSON from one clinical note."""
+"""Extract strict JSON from every note: model -> schema -> guards -> retry or fallback."""
 
 import json
-import sys
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass, field
 from pathlib import Path
 
-from llm import call_model
+from pydantic import ValidationError
+
+from guards import find_problems
+from llm import ModelError, Reply, call_model
 from prompt import SYSTEM_PROMPT
 from schema import NoteExtraction
 
-NOTES_FILE = Path(__file__).parent / "data" / "clinical_notes.json"
+ROOT = Path(__file__).parent
+NOTES_FILE = ROOT / "data" / "clinical_notes.json"
+OUTPUT_FILE = ROOT / "output" / "extractions.json"
+MAX_ATTEMPTS = 3
+
+# Valid but empty: after repeated failures we would rather say nothing than something wrong.
+FALLBACK = NoteExtraction(
+    symptoms=[],
+    medications=[],
+    allergies_or_warnings=[],
+    follow_up_actions=[],
+    uncertainty_flags=["Automatische Extraktion fehlgeschlagen. Notiz bitte manuell pruefen."],
+)
+
+
+@dataclass
+class Outcome:
+    result: NoteExtraction
+    is_fallback: bool = False
+    replies: list[Reply] = field(default_factory=list)  # every attempt costs time and money
+    problems: list[str] = field(default_factory=list)  # everything that caused a retry
+
+
+def check_reply(note: str, text: str) -> tuple[NoteExtraction | None, list[str]]:
+    """Return the parsed result and its problems. No problems means it can be used."""
+    try:
+        result = NoteExtraction.model_validate_json(text)
+    except ValidationError as error:
+        return None, [f"{e['loc']}: {e['msg']}" for e in error.errors()]
+    return result, find_problems(note, result)
+
+
+def extract_note(note: str, call=call_model) -> Outcome:
+    messages = [
+        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "user", "content": note},
+    ]
+    outcome = Outcome(result=FALLBACK, is_fallback=True)
+
+    for _ in range(MAX_ATTEMPTS):
+        try:
+            reply = call(messages)
+        except ModelError as error:
+            outcome.problems.append(str(error))
+            continue  # nothing to correct, so just ask again
+        outcome.replies.append(reply)
+
+        result, problems = check_reply(note, reply.text)
+        if not problems:
+            outcome.result, outcome.is_fallback = result, False
+            return outcome
+
+        # Show the model its own answer and exactly what was wrong with it.
+        outcome.problems += problems
+        feedback = "Your answer was rejected. Fix this and return the full JSON:\n- "
+        messages += [
+            {"role": "assistant", "content": reply.text},
+            {"role": "user", "content": feedback + "\n- ".join(problems)},
+        ]
+    return outcome
+
+
+def load_notes() -> dict[str, str]:
+    return {note["id"]: note["text"] for note in json.loads(NOTES_FILE.read_text())}
 
 
 def main() -> None:
-    note_id = sys.argv[1] if len(sys.argv) > 1 else "note_01"
-    notes = {note["id"]: note["text"] for note in json.loads(NOTES_FILE.read_text())}
+    notes = load_notes()
+    with ThreadPoolExecutor() as pool:  # all notes at once; each latency is still per note
+        outcomes = dict(zip(notes, pool.map(extract_note, notes.values())))
 
-    reply = call_model(
-        [
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": notes[note_id]},
-        ]
-    )
-    result = NoteExtraction.model_validate_json(reply.text)
+    for note_id, outcome in outcomes.items():
+        replies = outcome.replies
+        print(
+            f"{note_id}: {'FALLBACK' if outcome.is_fallback else 'ok'}, "
+            f"{len(replies)} replies, "
+            f"{sum(r.latency_s for r in replies):.1f}s, "
+            f"{sum(r.input_tokens for r in replies)} in / "
+            f"{sum(r.output_tokens for r in replies)} out tokens, "
+            f"${sum(r.cost_usd for r in replies):.5f}"
+        )
+        for problem in outcome.problems:
+            print(f"  rejected: {problem}")
 
-    print(result.model_dump_json(indent=2))
-    print(
-        f"{note_id}: {reply.latency_s:.1f}s, {reply.input_tokens} in / "
-        f"{reply.output_tokens} out tokens, ${reply.cost_usd:.5f}"
-    )
-
-    # First check: every medication dose must appear in the note.
-    for med in result.medications:
-        assert med.dose is None or med.dose in notes[note_id], f"invented dose: {med.dose}"
-    print("check passed: every dose is in the note")
+    OUTPUT_FILE.parent.mkdir(exist_ok=True)
+    data = {note_id: outcome.result.model_dump() for note_id, outcome in outcomes.items()}
+    OUTPUT_FILE.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+    print(f"Wrote {OUTPUT_FILE.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

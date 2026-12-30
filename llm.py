@@ -19,6 +19,10 @@ PROVIDER = {
 }
 
 
+class ModelError(Exception):
+    """The provider gave no usable answer (timeout, HTTP error, empty response)."""
+
+
 @dataclass
 class Reply:
     text: str
@@ -33,6 +37,7 @@ def call_model(messages: list[dict]) -> Reply:
         "model": MODEL,
         "provider": PROVIDER,
         "messages": messages,
+        "reasoning": {"effort": "low"},
         "response_format": {
             "type": "json_schema",
             "json_schema": {
@@ -45,16 +50,17 @@ def call_model(messages: list[dict]) -> Reply:
     headers = {"Authorization": f"Bearer {os.environ['OPENROUTER_API_KEY']}"}
 
     start = time.perf_counter()
-    response = httpx.post(URL, json=body, headers=headers, timeout=60)
-    latency = time.perf_counter() - start
-    response.raise_for_status()
-
-    data = response.json()
-    usage = data["usage"]
-    return Reply(
-        text=data["choices"][0]["message"]["content"] or "",
-        latency_s=latency,
-        input_tokens=usage["prompt_tokens"],
-        output_tokens=usage["completion_tokens"],
-        cost_usd=usage["cost"],
-    )
+    try:
+        response = httpx.post(URL, json=body, headers=headers, timeout=60)
+        response.raise_for_status()
+        data = response.json()
+        usage = data["usage"]
+        return Reply(
+            text=data["choices"][0]["message"]["content"] or "",
+            latency_s=time.perf_counter() - start,
+            input_tokens=usage["prompt_tokens"],
+            output_tokens=usage["completion_tokens"],  # includes hidden reasoning tokens
+            cost_usd=usage["cost"],  # what OpenRouter charged for this call
+        )
+    except (httpx.HTTPError, ValueError, KeyError, IndexError) as error:
+        raise ModelError(f"model call failed: {error!r}") from error
