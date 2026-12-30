@@ -19,6 +19,17 @@ uv run --env-file .env python extract.py     # writes output/extractions.json
 uv run --env-file .env python evaluate.py    # runs the eval live (about $0.05)
 ```
 
+## Decision Log
+
+In the order it happened:
+
+1. **Before any code, I looked at what ClinicOS runs in production.** Your subprocessor list names Google Cloud in Frankfurt for language models, but not the model. Google's docs list Gemini 3.5 Flash for Frankfurt, so that is my best guess and what I ended up using (details under "Finding").
+2. **Built first:** one note end to end (prompt, model, validation, one check), then all 5 notes with guards, retry and fallback. I started on Gemini 3.8 Flash and switched to 3.5 to match step 1, although it made more mistakes at first.
+3. **Where AI helped and fell short:** Claude Code wrote most of the code quickly. But when I went through the guards case by case, they accepted an empty drug name and "Ramipril 5mg + HCT" as one drug, so we tightened them.
+4. **Biggest tradeoff:** precision over completeness. An unclear dose becomes `null` plus a flag, and after 3 rejected answers the whole result is dropped for manual review, even its correct parts.
+5. **Then the eval, which guided the tuning.** It showed that one AI-suggested prompt rule did nothing and that another fix added pointless flags. I tuned on 9 notes and ran 4 others once at the end.
+6. **With another day:** link every value to the exact words in the note, have a clinician review a larger test set, block releases on any fabricated value, and run on an EU endpoint.
+
 ## How it works
 
 ```
