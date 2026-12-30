@@ -31,7 +31,7 @@ uv run --env-file .env python evaluate.py    # live eval, about $0.05
 
 In the order it happened:
 
-1. **Before any code, I looked at what ClinicOS runs in production.** Your subprocessor list names Google Cloud in Frankfurt for language models, but not the model. Google's docs list Gemini 3.5 Flash for Frankfurt, so that is my best guess and what I ended up using (details under "Finding").
+1. **Before any code, I looked at what ClinicOS runs in production.** Your subprocessor list names Google Cloud in Frankfurt for language models, but not the model. Google's docs list Gemini 3.5 Flash for Frankfurt, so that is my best guess and what I ended up using ([details](HOSTING.md)).
 2. **Built first: the whole flow, end to end.** I had Claude Code build a working version (note, prompt, model, validation, guards, retry), so I could see the bigger picture and how the data moves. Then I grilled it on every part, using real requests and responses, bad examples and edge cases, until I understood the details.
 3. **Where AI helped and fell short:** it wrote and explained code fast, but its first checks had gaps. My questions exposed them: an empty drug name passed, and so did "400mg three times a day" when the note only said 400mg. We fixed both.
 4. **Biggest tradeoff:** I'd rather leave something out than get it wrong. Example: note_05 says "Metf... 1000?". The tempting answer is "Metformin 1000 mg", but that is a guess. We return the name "Metf...", dose `null`, status `uncertain`, and a flag for the doctor. At worst that is annoying, but a wrong dose could hurt someone.
@@ -100,30 +100,3 @@ call, about $3 per 1,000 notes. Add `dev` or `test` to the eval command to run t
 - The schema has no field for the intake schedule ("1-0-0") or for diagnoses, so the schedule is dropped
   and diagnoses may appear under `symptoms`.
 - Free text is scored by keywords, so a flag with the right word but the wrong meaning would pass.
-
-## Finding: model hosting in production
-
-This exercise calls `google/gemini-3.5-flash` through OpenRouter. That runs on Google's **global**
-endpoint, so the processing region is not guaranteed, and it is not strict zero retention: Google may
-keep prompts flagged by its safety checks
-([OpenRouter docs](https://openrouter.ai/docs/guides/features/zdr.md)). That is acceptable only
-because the notes are synthetic.
-
-For real patient data I would call Vertex AI directly from our own Google Cloud project:
-
-| Option | Processing | Buying model |
-|---|---|---|
-| Gemini 3.5 Flash, `eu` endpoint | inside the EU | pay as you go |
-| Gemini 3.5 Flash, `europe-west3` | Frankfurt | reserved capacity (Provisioned Throughput) |
-
-I chose 3.5 Flash because Google lists it for Frankfurt, so the exercise and a Germany-only setup can
-use the same model. The newer 3.8 Flash is only listed for `eu`, not Frankfurt.
-
-ClinicOS lists Google Cloud in Frankfurt as its
-[language model subprocessor](https://www.clinicos.de/unterauftragsverarbeiter), so the second option
-is the closer match if data must stay in Germany. Both would also need a data processing agreement,
-a confidentiality agreement under § 203 StGB and agreed zero retention.
-
-Checked on 30 December 2026 in Google's docs
-([3.8 Flash](https://docs.cloud.google.com/gemini/platform/models/gemini/3-8-flash),
-[3.5 Flash](https://docs.cloud.google.com/gemini/platform/models/gemini/3-5-flash)), not tested live.

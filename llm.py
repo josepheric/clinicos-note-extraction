@@ -10,7 +10,7 @@ from schema import NoteExtraction
 
 URL = "https://openrouter.ai/api/v1/chat/completions"
 MODEL = "google/gemini-3.5-flash"
-# Global endpoint: fine for synthetic notes, not for patient data. See "Production" in the README.
+# Global endpoint: fine for synthetic notes, not for patient data. See HOSTING.md.
 PROVIDER = {
     "only": ["google-vertex/global"],
     "allow_fallbacks": False,  # fail instead of silently using another host

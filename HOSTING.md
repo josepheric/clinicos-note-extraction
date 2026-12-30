@@ -1,0 +1,26 @@
+# Model hosting in production
+
+This exercise calls `google/gemini-3.5-flash` through OpenRouter. That runs on Google's **global**
+endpoint, so the processing region is not guaranteed, and it is not strict zero retention: Google may
+keep prompts flagged by its safety checks
+([OpenRouter docs](https://openrouter.ai/docs/guides/features/zdr.md)). That is acceptable only
+because the notes are synthetic.
+
+For real patient data I would call Vertex AI directly from our own Google Cloud project:
+
+| Option | Processing | Buying model |
+|---|---|---|
+| Gemini 3.5 Flash, `eu` endpoint | inside the EU | pay as you go |
+| Gemini 3.5 Flash, `europe-west3` | Frankfurt | reserved capacity (Provisioned Throughput) |
+
+I chose 3.5 Flash because Google lists it for Frankfurt, so the exercise and a Germany-only setup can
+use the same model. The newer 3.8 Flash is only listed for `eu`, not Frankfurt.
+
+ClinicOS lists Google Cloud in Frankfurt as its
+[language model subprocessor](https://www.clinicos.de/unterauftragsverarbeiter), so the second option
+is the closer match if data must stay in Germany. Both would also need a data processing agreement,
+a confidentiality agreement under § 203 StGB and agreed zero retention.
+
+Checked on 30 December 2026 in Google's docs
+([3.8 Flash](https://docs.cloud.google.com/gemini/platform/models/gemini/3-8-flash),
+[3.5 Flash](https://docs.cloud.google.com/gemini/platform/models/gemini/3-5-flash)), not tested live.
