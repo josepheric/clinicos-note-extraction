@@ -22,7 +22,7 @@ uv run --env-file .env python extract.py
 
 ## Finding: model hosting in production
 
-This exercise calls `google/gemini-3.8-flash` through OpenRouter. That runs on Google's **global**
+This exercise calls `google/gemini-3.5-flash` through OpenRouter. That runs on Google's **global**
 endpoint, so the processing region is not guaranteed, and it is not strict zero retention: Google may
 keep prompts flagged by its safety checks
 ([OpenRouter docs](https://openrouter.ai/docs/guides/features/zdr.md)). That is acceptable only
@@ -32,8 +32,11 @@ For real patient data I would call Vertex AI directly from our own Google Cloud 
 
 | Option | Processing | Buying model |
 |---|---|---|
-| Gemini 3.8 Flash, `eu` endpoint | inside the EU | pay as you go |
+| Gemini 3.5 Flash, `eu` endpoint | inside the EU | pay as you go |
 | Gemini 3.5 Flash, `europe-west3` | Frankfurt | reserved capacity (Provisioned Throughput) |
+
+I chose 3.5 Flash because Google lists it for Frankfurt, so the exercise and a Germany-only setup can
+use the same model. The newer 3.8 Flash is only listed for `eu`, not Frankfurt.
 
 ClinicOS lists Google Cloud in Frankfurt as its
 [language model subprocessor](https://www.clinicos.de/unterauftragsverarbeiter), so the second option
