@@ -12,6 +12,8 @@ uv sync
 uv run python evaluate.py --replay     # no API key: scores saved replies from the real model
 ```
 
+The extracted JSON for the 5 notes, from a real run, is in [`output/extractions.json`](output/extractions.json).
+
 To call the real model, copy `.env.example` to `.env` and add an OpenRouter API key:
 
 ```

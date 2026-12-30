@@ -1,0 +1,103 @@
+{
+  "note_01": {
+    "symptoms": [
+      "trockenen Reizhusten"
+    ],
+    "medications": [
+      {
+        "name": "Ibuprofen",
+        "dose": "400mg",
+        "status": "active"
+      }
+    ],
+    "allergies_or_warnings": [],
+    "follow_up_actions": [
+      "viel trinken",
+      "Wiedervorstellung bei Fieber > 38.5 C"
+    ],
+    "uncertainty_flags": []
+  },
+  "note_02": {
+    "symptoms": [
+      "RR heute 148/92 mmHg (links)",
+      "Knochelodem"
+    ],
+    "medications": [
+      {
+        "name": "Ramipril",
+        "dose": "5mg",
+        "status": "active"
+      },
+      {
+        "name": "Amlodipin",
+        "dose": "5mg",
+        "status": "stopped"
+      },
+      {
+        "name": "HCT",
+        "dose": "12.5mg",
+        "status": "uncertain"
+      }
+    ],
+    "allergies_or_warnings": [],
+    "follow_up_actions": [],
+    "uncertainty_flags": [
+      "Der Arzt sollte klären, ob die besprochene Umstellung auf Ramipril 5mg + HCT 12.5mg durchgeführt werden soll."
+    ]
+  },
+  "note_03": {
+    "symptoms": [
+      "Sturz"
+    ],
+    "medications": [],
+    "allergies_or_warnings": [],
+    "follow_up_actions": [
+      "Termin zur Nachsorge am kommenden Dienstag"
+    ],
+    "uncertainty_flags": [
+      "Entlassungsbrief aus dem KH liegt noch nicht vor.",
+      "Termin zur Nachsorge am kommenden Dienstag ohne genaues Datum (Jahr) verifizieren."
+    ]
+  },
+  "note_04": {
+    "symptoms": [
+      "unkomplizierte Zystitis",
+      "Nitrit positiv"
+    ],
+    "medications": [
+      {
+        "name": "Fosfomycin",
+        "dose": "3g",
+        "status": "prescribed"
+      }
+    ],
+    "allergies_or_warnings": [
+      "V.a. Penicillinallergie (Exanthem 2018, nicht gesichert)"
+    ],
+    "follow_up_actions": [
+      "Kontrolle nur bei Persistenz"
+    ],
+    "uncertainty_flags": [
+      "Der Arzt muss die nicht gesicherte Penicillinallergie pruefen."
+    ]
+  },
+  "note_05": {
+    "symptoms": [],
+    "medications": [
+      {
+        "name": "Metf...",
+        "dose": null,
+        "status": "uncertain"
+      }
+    ],
+    "allergies_or_warnings": [],
+    "follow_up_actions": [
+      "Pause vor KM-CT am 14.05."
+    ],
+    "uncertainty_flags": [
+      "Der Name des Medikaments 'Metf...' ist unvollstaendig und der Status ist unsicher.",
+      "Die Dosierung '1000?' ist unklar.",
+      "Der genaue Termin 'am 14.05.' hat keine Jahresangabe und muss verifiziert werden."
+    ]
+  }
+}
