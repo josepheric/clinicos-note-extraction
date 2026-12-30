@@ -43,11 +43,12 @@ def find_problems(note: str, result: NoteExtraction) -> list[str]:
         elif name not in clean(note):
             problems.append(f"Medication name '{med.name}' is not in the note. Copy it as written.")
         if med.dose is not None:
-            found = doses_in(med.dose)
-            if not found or not found <= doses_in(note):
+            # fullmatch: the field must be exactly one dose, with no extra words around it.
+            is_one_dose = DOSE.fullmatch(med.dose.strip())
+            if not is_one_dose or not doses_in(med.dose) <= doses_in(note):
                 problems.append(
-                    f"Dose '{med.dose}' is not a number with a unit from the note. "
-                    "Copy it as written or use null."
+                    f"Dose '{med.dose}' is not exactly one number with a unit from the note. "
+                    "Copy only that, or use null and quote the note in uncertainty_flags."
                 )
         if (med.dose is None or med.status == "uncertain") and not result.uncertainty_flags:
             problems.append(f"'{med.name}' is unclear, but uncertainty_flags is empty.")

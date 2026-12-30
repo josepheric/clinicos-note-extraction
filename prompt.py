@@ -19,7 +19,8 @@ Fields
   If a planned combination includes a drug that is already listed, add only the new drug.
   - name: as written. If it is cut off or illegible, copy the fragment and do not complete it.
   - dose: the strength as written, such as "20mg". Use null if it is missing, has no unit or is
-    unclear. There is no field for the intake schedule, so leave it out.
+    unclear. If the note says anything about the dose but you use null, quote those exact words
+    in uncertainty_flags. There is no field for the intake schedule, so leave it out.
   - status:
     "active" = the patient takes it now, regularly or as needed
     "stopped" = no longer taken
