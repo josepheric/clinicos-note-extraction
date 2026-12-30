@@ -16,6 +16,7 @@ Fields
   ("keine Uebelkeit") and normal results ("Abdomen weich").
 - medications: every drug mentioned, one entry per drug with its current status. If a change was
   only discussed, keep the current entry and flag the planned change.
+  If a planned combination includes a drug that is already listed, add only the new drug.
   - name: as written. If it is cut off or illegible, copy the fragment and do not complete it.
   - dose: the strength as written, such as "20mg". Use null if it is missing, has no unit or is
     unclear. There is no field for the intake schedule, so leave it out.
