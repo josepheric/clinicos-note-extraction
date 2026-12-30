@@ -27,10 +27,6 @@ uv run --env-file .env python extract.py     # writes output/extractions.json
 uv run --env-file .env python evaluate.py    # live eval, about $0.05
 ```
 
-A 404 about "data policy" means your OpenRouter privacy settings block Google's endpoint. The replay
-still works. The JSON from a real run is already in
-[`output/extractions.json`](output/extractions.json).
-
 ## Decision Log
 
 In the order it happened:
