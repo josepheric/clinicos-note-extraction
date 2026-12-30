@@ -1,0 +1,9 @@
+[project]
+name = "clinicos-note-extraction"
+version = "0.1.0"
+description = "Extract strict JSON from German clinical notes"
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.29.0",
+    "pydantic>=2.14.4",
+]
