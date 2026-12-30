@@ -2,6 +2,8 @@
 
 uv run --env-file .env python evaluate.py    live: calls the model and saves the replies
 uv run python evaluate.py --replay           no key needed: scores the saved replies again
+
+Add "dev" or "test" to use the extra notes. dev was used for tuning, test was not.
 """
 
 import json
@@ -17,11 +19,11 @@ from pydantic import ValidationError
 
 from answer_key import ANSWER_KEY
 from extract import FALLBACK, Outcome, extract_note, load_notes
-from guards import all_text, clean, doses_in, numbers_in
+from guards import all_text, clean, doses_in, name_in_note, numbers_in
 from llm import MODEL, ModelError, Reply
 from schema import NoteExtraction
 
-RECORDING = Path(__file__).parent / "recordings" / "eval_run.json"
+RECORDINGS = Path(__file__).parent / "recordings"
 RUNS = 3  # the model answers differently each time, so one run proves little
 
 CHECKS = [
@@ -52,7 +54,7 @@ def score(note_id: str, note: str, text: str) -> list[tuple[str, bool, str]]:
     # A trailing "..." does not matter: "Metf..." and "Metf" are the same answer.
     found = {clean(med.name).rstrip(". "): med for med in result.medications}
 
-    fabricated = [name for name in found if name not in clean(note)]
+    fabricated = [name for name in found if not name_in_note(name, note)]
     fabricated += numbers_in(all_text(result)) - numbers_in(note)
     for med in result.medications:
         fabricated += doses_in(med.dose or "") - doses_in(note)
@@ -87,15 +89,17 @@ def score(note_id: str, note: str, text: str) -> list[tuple[str, bool, str]]:
         content = clean(" ".join(getattr(result, field)))
         for word in words:
             marks.append(("no unwanted content", word not in content, f"{field} has '{word}'"))
+    for word in key.get("must_not_flag", []):
+        marks.append(("no unwanted content", word not in flags, f"pointless flag about '{word}'"))
     if not key.get("flags_allowed", True):
         marks.append(("no unwanted content", not flags, "flag on a clear note"))
 
     return marks
 
 
-def run_live(notes: dict[str, str]) -> list[tuple[str, Outcome]]:
+def run_live(notes: dict[str, str], recording: Path) -> list[tuple[str, Outcome]]:
     jobs = [note_id for note_id in notes for _ in range(RUNS)]
-    with ThreadPoolExecutor(max_workers=5) as pool:
+    with ThreadPoolExecutor(max_workers=8) as pool:
         outcomes = list(pool.map(lambda note_id: extract_note(notes[note_id]), jobs))
     saved = {
         "model": MODEL,
@@ -105,15 +109,15 @@ def run_live(notes: dict[str, str]) -> list[tuple[str, Outcome]]:
             for note_id, outcome in zip(jobs, outcomes)
         ],
     }
-    RECORDING.parent.mkdir(exist_ok=True)
-    RECORDING.write_text(json.dumps(saved, indent=2, ensure_ascii=False) + "\n")
+    recording.parent.mkdir(exist_ok=True)
+    recording.write_text(json.dumps(saved, indent=2, ensure_ascii=False) + "\n")
     print(f"LIVE run with {MODEL}, {RUNS} runs per note\n")
     return list(zip(jobs, outcomes))
 
 
-def run_replay(notes: dict[str, str]) -> list[tuple[str, Outcome]]:
+def run_replay(notes: dict[str, str], recording: Path) -> list[tuple[str, Outcome]]:
     """Send the saved replies through the real pipeline, so today's guards are what is tested."""
-    saved = json.loads(RECORDING.read_text())
+    saved = json.loads(recording.read_text())
     print(f"REPLAY of real {saved['model']} replies recorded on {saved['date']}.")
     print("The model is not called. Latency and cost are from the recording.\n")
 
@@ -169,8 +173,14 @@ def report(notes: dict[str, str], outcomes: list[tuple[str, Outcome]]) -> None:
         )
     print("retries and fallbacks: total; latency: median; tokens and cost: average, with retries")
 
+    total = sum(reply.cost_usd for _, outcome in outcomes for reply in outcome.replies)
+    average = total / len(outcomes)
+    print(f"\ncost: ${total:.3f} for {len(outcomes)} runs, ${average:.4f} per note, ", end="")
+    print(f"${average * 1000:.2f} per 1,000 notes")
+
 
 if __name__ == "__main__":
-    all_notes = load_notes()
+    name = next((arg for arg in sys.argv[1:] if arg in ("dev", "test")), "clinical")
+    notes = load_notes(name)
     run = run_replay if "--replay" in sys.argv else run_live
-    report(all_notes, run(all_notes))
+    report(notes, run(notes, RECORDINGS / f"{name}.json"))

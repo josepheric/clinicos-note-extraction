@@ -1,13 +1,14 @@
 """Plain rules (no LLM) that check a valid extraction against the text of its note."""
 
 import re
+import unicodedata
 
 from schema import NoteExtraction
 
 # "36.8", "148/92", "14.05" and "14.05.2027" each count as one number.
 NUMBER = re.compile(r"\d+(?:[.,/:]\d+)*")
 # A dose needs a number and a unit, so "1000" alone is not a dose.
-DOSE = re.compile(r"(\d+(?:[.,]\d+)?)\s*(mg|g|µg|mcg|ml|IE)\b", re.IGNORECASE)
+DOSE = re.compile(r"(\d+(?:[.,]\d+)?)\s*(mg|g|[µμ]g|mcg|ml|IE)\b", re.IGNORECASE)
 
 
 def numbers_in(text: str) -> set[str]:
@@ -15,12 +16,20 @@ def numbers_in(text: str) -> set[str]:
 
 
 def doses_in(text: str) -> set[str]:
-    return {f"{number.replace(',', '.')}{unit.lower()}" for number, unit in DOSE.findall(text)}
+    return {f"{number.replace(',', '.')}{clean(unit)}" for number, unit in DOSE.findall(text)}
 
 
 def clean(text: str) -> str:
-    """Lowercase, trim, and turn any run of spaces or line breaks into one space."""
-    return " ".join(text.lower().split())
+    """Remove differences that do not matter: capitals, extra spaces, and ae/ä spellings."""
+    text = unicodedata.normalize("NFKC", text).lower()  # NFKC also merges the two µ characters
+    for umlaut, plain in {"ä": "ae", "ö": "oe", "ü": "ue", "ß": "ss"}.items():
+        text = text.replace(umlaut, plain)
+    return " ".join(text.split())
+
+
+def name_in_note(name: str, note: str) -> bool:
+    """Whole words only, so "Ibu" does not match "Ibuprofen"."""
+    return re.search(rf"(?<!\w){re.escape(clean(name))}(?!\w)", clean(note)) is not None
 
 
 def find_problems(note: str, result: NoteExtraction) -> list[str]:
@@ -40,8 +49,10 @@ def find_problems(note: str, result: NoteExtraction) -> list[str]:
                 f"Medication name '{med.name}' contains a dose. "
                 "Name only the one drug, and put its dose in the dose field."
             )
-        elif name not in clean(note):
+        elif not name_in_note(name, note):
             problems.append(f"Medication name '{med.name}' is not in the note. Copy it as written.")
+        if ".." in name and med.status != "uncertain":
+            problems.append(f"'{med.name}' is cut off, so its status must be 'uncertain'.")
         if med.dose is not None:
             # fullmatch: the field must be exactly one dose, with no extra words around it.
             is_one_dose = DOSE.fullmatch(med.dose.strip())

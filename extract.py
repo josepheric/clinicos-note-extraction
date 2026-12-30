@@ -13,7 +13,6 @@ from prompt import SYSTEM_PROMPT
 from schema import NoteExtraction
 
 ROOT = Path(__file__).parent
-NOTES_FILE = ROOT / "data" / "clinical_notes.json"
 OUTPUT_FILE = ROOT / "output" / "extractions.json"
 MAX_ATTEMPTS = 3
 
@@ -74,8 +73,9 @@ def extract_note(note: str, call=call_model) -> Outcome:
     return outcome
 
 
-def load_notes() -> dict[str, str]:
-    return {note["id"]: note["text"] for note in json.loads(NOTES_FILE.read_text())}
+def load_notes(name: str = "clinical") -> dict[str, str]:
+    file = ROOT / "data" / f"{name}_notes.json"
+    return {note["id"]: note["text"] for note in json.loads(file.read_text())}
 
 
 def main() -> None:

@@ -30,7 +30,9 @@ Fields
 - allergies_or_warnings: allergies and safety warnings. Keep words such as "V.a." (suspected).
 - follow_up_actions: next steps, including their conditions and advice to the patient, such as
   rest or diet. Copy relative dates as written.
-- uncertainty_flags: everything a doctor must verify. Also flag missing documents, and dates of next
-  steps that have no year or are only relative. Do not flag past time spans ("seit 2 Wochen").
-  A next step that depends on a condition ("bei Verschlechterung") needs no date, so do not flag it.
+- uncertainty_flags: everything a doctor must verify, quoting the words of the note. Also flag:
+  - documents that are missing
+  - a next step on a date without a year ("am 03.04.") or on a weekday ("am Montag")
+  Do not flag what is clear: time spans ("seit 2 Wochen", "in 6 Wochen", "fuer 10 Tage"), next steps
+  that depend on a condition ("bei Verschlechterung"), and next steps without any date.
 """
